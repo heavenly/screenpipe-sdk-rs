@@ -1,0 +1,21 @@
+[package]
+name = "screenpipe-sdk-rs"
+version = "0.1.0"
+edition = "2024"
+description = "Rust SDK for the Screenpipe API - client library for making HTTP calls to screenpipe localhost server"
+license = "MIT"
+repository = "https://github.com/heavenly/screenpipe-sdk-rs"
+
+[dependencies]
+reqwest = { version = "0.12", features = ["json", "stream"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.10", features = ["v4", "serde"] }
+thiserror = "2.0"
+tokio = { version = "1.40", features = ["macros"] }
+url = "2.5"
+futures = "0.3"
+
+[dev-dependencies]
+tokio-test = "0.4"
