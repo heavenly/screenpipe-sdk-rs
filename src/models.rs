@@ -113,15 +113,41 @@ pub struct TagsResponse {
     pub success: bool,
 }
 
-// Pipe Models
-#[derive(Debug, Serialize, Deserialize, Clone)]
-pub struct PipeInfo {
-    pub id: String,
-    pub name: String,
-    pub description: String,
+#[derive(Debug, Deserialize, Serialize)]
+pub struct PipeConfig {
+    pub build: bool,
+    #[serde(rename = "buildStatus")]
+    pub build_status: String,
     pub enabled: bool,
-    pub config: HashMap<String, serde_json::Value>,
-    pub status: PipeStatus,
+    pub id: String,
+    pub is_nextjs: bool,
+    pub port: u16,
+    pub source: String,
+    pub version: String,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+pub struct PipeInfo {
+    pub build_status: String,
+    pub config: PipeConfig,
+    pub desc: String,
+    pub enabled: bool,
+    pub id: String,
+    pub is_nextjs: bool,
+    pub port: u16,
+    pub source: String,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct GetPipeInfoResponse {
+    pub data: PipeInfo,  // Single object, not Vec<PipeInfo>
+    pub success: bool,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ListPipesResponse {
+    pub data: Vec<PipeInfo>,
+    pub success: bool,
 }
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
@@ -148,11 +174,17 @@ pub struct UpdatePipeConfigRequest {
     pub config: HashMap<String, serde_json::Value>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct PipeResponse {
-    pub message: String,
-    pub pipe_id: String,
+    pub success: bool,
+    #[serde(default)]
+    pub data: Option<serde_json::Value>,
+    #[serde(default)]
+    pub message: Option<String>,
+    #[serde(default)]
+    pub error: Option<String>, // In case error responses have this field
 }
+
 
 // Raw SQL Models
 #[derive(Debug, Serialize, Deserialize)]
